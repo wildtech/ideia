@@ -44,9 +44,9 @@ Este arquivo complementa o `AGENTS.md`, que é a base compartilhada do template 
 
 ## Fluxo de Git
 
-> O padrão do `AGENTS.md` é conservador: commit só quando a pessoa pedir e push sempre feito por ela. Aqui você pode mudar isso.
+> O padrão do `AGENTS.md`: cada mudança causa um commit, em Conventional Commits, e o push é sempre feito pela pessoa. Aqui você pode mudar isso.
 
-- **Commits:** somente quando a pessoa pedir (padrão). Ajuste se quiser.
+- **Commits:** a cada mudança, um commit logo em seguida (padrão). Para voltar ao modelo conservador, troque por "somente quando a pessoa pedir".
 - **Push:** sempre feito pela pessoa (padrão). Ajuste se quiser.
 - **Branches:** o padrão do template é trunk based development (commits direto na `main`, sem branches de longa duração). Se usar branches ou pull requests, descreva aqui o fluxo e os nomes.
 - **Mensagens de commit:** Conventional Commits (padrão, ver `guias/commits.md`). Ajuste escopos e idioma se precisar.

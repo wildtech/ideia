@@ -1,6 +1,6 @@
 # Guia: mensagens de commit (Conventional Commits)
 
-Como escrever a mensagem de um commit, para o histórico do repositório ser fácil de ler e de filtrar. Complementa a seção "Git" do `AGENTS.md`, que diz **quando** commitar (só quando a pessoa pedir; o push é sempre dela). Este guia diz **como** escrever a mensagem. O formato é o [Conventional Commits](https://www.conventionalcommits.org/pt-br/v1.0.0/).
+Como escrever a mensagem de um commit, para o histórico do repositório ser fácil de ler e de filtrar. Complementa a seção "Git" do `AGENTS.md`, que diz **quando** commitar (a cada mudança; o push é sempre da pessoa). Este guia diz **como** escrever a mensagem. O formato é o [Conventional Commits](https://www.conventionalcommits.org/pt-br/v1.0.0/).
 
 ## O formato
 
@@ -65,6 +65,6 @@ A mensagem fica no histórico para sempre, e o histórico de um repositório pú
 
 ## O assistente e os commits
 
-O assistente só faz commit quando a pessoa pedir e **nunca faz o push** (ver "Git" no `AGENTS.md`). Ao commitar, ele segue este guia e mostra a mensagem. Se o `AGENTS-extra.md` pedir uma linha de autoria ou de co-autoria no fim da mensagem, ela vai depois do corpo, separada por uma linha em branco.
+O assistente faz um commit a cada mudança, logo em seguida, e **nunca faz o push** (ver "Git" no `AGENTS.md`). Ao commitar, ele segue este guia e mostra a mensagem. Quem prefere commitar só quando pedir ajusta no `AGENTS-extra.md`. Se o `AGENTS-extra.md` pedir uma linha de autoria ou de co-autoria no fim da mensagem, ela vai depois do corpo, separada por uma linha em branco.
 
 Origem do formato: Conventional Commits 1.0.0, https://www.conventionalcommits.org/pt-br/v1.0.0/

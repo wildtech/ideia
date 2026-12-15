@@ -551,7 +551,7 @@ Quando o projeto não usa GitHub nem Jira (o `projeto.json` tem `"tarefas": "git
 
 - **Criar:** `node tools/novo.js spec projetos/<projeto> <nome> --tipo mudança|defeito|ajuste --titulo "Título"` cria o arquivo com o próximo número e o status Ideia. Um ajuste ou um defeito entra como uma **nova spec**.
 - **Tipo e status** são duas linhas no topo: `**Tipo:** mudança | defeito | ajuste` e `**Status:** Ideia | Pitch | Andamento | Finalizado`, os mesmos quatro status do roadmap das issues. Uma mudança segue o pitch em pequeno (apetite em horas ou poucos dias, solução em atos, critérios de aceite); um defeito traz estado atual, estado desejado e passos para reproduzir. Toda spec começa pelo Resumo (TL;DR).
-- **Mudar de status** é editar a linha **Status:** e fazer **um commit por mudança**, quando a pessoa pedir (a regra de Git não muda). Finalizado exige todos os critérios de aceite marcados.
+- **Mudar de status** é editar a linha **Status:** e fazer **um commit por mudança** (a regra de Git não muda: cada mudança causa um commit). Finalizado exige todos os critérios de aceite marcados.
 - **Conferir e relatar:** `node tools/specs.js projetos/<projeto>` (o `build.js` também o roda) confere as specs, gera o índice `specs/README.md` (versionado; não se edita à mão; `--conferir` falha se estiver desatualizado) e o relatório `out/specs-relatorio.html`, com o **fluxo acumulado** (cumulative flow diagram) montado do histórico do git.
 - **Não duplique:** se o projeto usa issues, use as issues; as specs são para quem só tem git. Não invente conteúdo: o que não se sabe fica A definir ou **(?)**.
 
@@ -559,9 +559,9 @@ Quando o projeto não usa GitHub nem Jira (o `projeto.json` tem `"tarefas": "git
 
 ### Git
 
-Esta é a regra padrão (a que o criador do template, Daniel Wildt, usa). **Ajuste conforme o seu fluxo no `AGENTS-extra.md`**, por exemplo para dar mais autonomia ao assistente.
+Esta é a regra padrão (a que o criador do template, Daniel Wildt, usa). **Ajuste conforme o seu fluxo no `AGENTS-extra.md`**, por exemplo para voltar a commitar só quando a pessoa pedir.
 
-- Faça commits **somente quando a pessoa pedir**.
+- **Cada mudança causa um commit.** Depois de cada mudança que você fizer (um pedido atendido, um ajuste, uma saída gerada a partir dela), faça logo em seguida um commit com a mensagem descrevendo o que mudou, sem esperar a pessoa pedir. Assim o histórico não acumula trabalho sem commit e serve de relatório (`git log --since`) de "o que mudou desde tal data". Quem prefere commitar só quando pedir registra isso no `AGENTS-extra.md`, que prevalece.
 - **Mensagens em Conventional Commits** (`tipo(escopo): descrição`, em português, uma ideia por commit), como explica o `guias/commits.md`. O `AGENTS-extra.md` pode ajustar escopos e idioma.
 - **Trunk based development é o padrão:** sem branches de longa duração. Os commits vão direto na branch principal (`main`), pequenos e frequentes, e o assistente não cria branch. Quem usa outro fluxo (branches, pull requests) ajusta no `AGENTS-extra.md`.
 - **O push é sempre feito pela pessoa.** Nunca execute `git push`. (Quem quiser mais flexibilidade pode trocar por: "faça o push da branch de trabalho quando a pessoa pedir", ou liberar o push depois do commit.)
@@ -574,7 +574,7 @@ O repositório aceita contribuições (roteiros, temas genéricos, ferramentas e
 1. Seguir "Criando um novo roteiro" e **registrar a fonte** das perguntas e seções no fim do arquivo.
 2. Registrar o roteiro nas tabelas do `README-ideia.md` e do `AGENTS.md`.
 3. Rodar `node tools/build.js projetos/exemplo-ideia` e conferir as saídas.
-4. Preparar o commit e o *pull request* só quando ela pedir e confirmar o conteúdo (com a CLI `gh`, se ela usa GitHub; veja "Integrações opcionais"). Nada de dados pessoais, marcas de terceiros ou projetos pessoais.
+4. Preparar o *pull request* só quando ela pedir e confirmar o conteúdo (com a CLI `gh`, se ela usa GitHub; veja "Integrações opcionais"). Nada de dados pessoais, marcas de terceiros ou projetos pessoais.
 
 Melhorias nos arquivos `[base]` devem ir para a origem do template, e não ficar só no repositório de quem usa. **Quem decide e faz a contribuição é a pessoa**, na origem do template; um agente não altera o `AGENTS.md` do repositório de quem usa para isso.
 
