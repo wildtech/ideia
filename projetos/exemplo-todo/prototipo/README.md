@@ -2,7 +2,7 @@
 
 Protótipo de uma lista de tarefas com duas etapas, **A fazer** e **Feito**, e um botão para **limpar o que está feito**. É o exemplo de protótipo do template, e nasce do pitch do projeto `exemplo-todo` (`../exemplo-todo.md`). **Todos os dados são fictícios.**
 
-Stack padrão do template: React + Vite + TypeScript, API Node e SQLite (`node:sqlite`, embutido no Node). Requer Node 22.13 ou mais novo.
+Stack padrão do template: React + Vite + TypeScript, API Node e SQLite (`node:sqlite`, embutido no Node). Requer Node 22.24, 24.24 ou 26.15.1 ou mais novo.
 
 ## Como rodar
 
@@ -98,11 +98,12 @@ O protótipo tem um design system pequeno, em duas partes, e **a identidade vem 
 
 | O que | Versão | Verificado em |
 | :--- | :--- | :--- |
-| Node (testado) | 26.5.1 (o `engines` exige 22.13 ou mais novo) | 27/10/2026 |
-| `npm audit` | nenhuma vulnerabilidade conhecida | 27/10/2026 |
-| Dependências | todas na última versão (React 19, Vite 8, Vitest 5, TypeScript 7) | 27/10/2026 |
+| Node (testado) | 26.15.1 (o `engines` exige 22.24, 24.24 ou 26.15.1 ou mais novo) | 18/12/2026 |
+| `npm audit` | nenhuma vulnerabilidade conhecida | 18/12/2026 |
+| Vite | 8.4.4, por causa do CVE-2026-140097 (servidor de desenvolvimento exposto na rede) | 18/12/2026 |
+| Dependências | 8 atualizações pequenas disponíveis, nenhuma de versão maior | 18/12/2026 |
 
-O `verificar:rede` avisa que o Node 26 ainda é "Current" (vira LTS em 28/10/2026), e que o `esbuild` e o `fsevents` rodam script na instalação, o que é esperado.
+O piso do Node deixa de fora as versões com falha conhecida, entre elas o CVE-2026-143945 (`JSON.parse`, linha 26 até a 26.15.0). O `verificar:rede` avisa que o `esbuild` e o `fsevents` rodam script na instalação, o que é esperado. Não exponha o servidor do Vite na rede (`--host` ou `server.host`).
 
 ## Pendências conhecidas
 
