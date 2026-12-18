@@ -134,16 +134,34 @@ function pisoDoEngines(faixa) {
   return m ? [Number(m[1]), Number(m[2] || 0), Number(m[3] || 0)] : null;
 }
 
+const comparar = (a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2];
+
+// Entende as faixas usadas no template: ">=x.y.z" e "^x.y.z", separadas por "||". Outra forma: vale o piso.
+function atendeAoEngines(versao, faixa) {
+  return faixa.split("||").some((parte) => {
+    const piso = pisoDoEngines(parte);
+    if (!piso) return true;
+    if (parte.trim().startsWith("^") && versao[0] !== piso[0]) return false;
+    return comparar(versao, piso) >= 0;
+  });
+}
+
+// Primeira versão de cada linha com as correções de segurança de dezembro de 2026 (o `npm audit` não olha o Node).
+// Atualize a cada novo aviso: https://nodejs.org/en/blog/vulnerability
+const NODE_CORRIGIDO = { 22: [22, 24, 0], 24: [24, 24, 0], 26: [26, 15, 1] };
+
 async function conferirNode(pkg) {
   const atual = process.versions.node.split(".").map(Number);
   const exigido = pkg.engines && pkg.engines.node;
   if (!exigido) aviso(`package.json sem "engines.node" (Node em uso: ${process.versions.node})`);
   else {
-    const piso = pisoDoEngines(exigido);
-    const cmp = piso && (atual[0] - piso[0] || atual[1] - piso[1] || atual[2] - piso[2]);
-    if (piso && cmp < 0) falha(`o Node em uso (${process.versions.node}) é mais antigo que o exigido (${exigido})`);
+    if (!atendeAoEngines(atual, exigido)) falha(`o Node em uso (${process.versions.node}) não atende ao exigido (${exigido})`);
     else ok(`Node ${process.versions.node} atende ao engines (${exigido})`);
+    const aceitas = Object.values(NODE_CORRIGIDO).map(([m]) => [m, 0, 0]).filter((v) => atendeAoEngines(v, exigido));
+    if (aceitas.length) aviso(`"engines.node" (${exigido}) aceita versões sem correção de segurança, como ${aceitas.map((v) => v.join(".")).join(", ")}`);
   }
+  const corrigida = NODE_CORRIGIDO[atual[0]];
+  if (corrigida && comparar(atual, corrigida) < 0) falha(`o Node ${process.versions.node} tem falha de segurança conhecida: atualize para ${corrigida.join(".")} ou mais novo`);
   if (!REDE) return;
   try {
     const r = await fetch("https://raw.githubusercontent.com/nodejs/Release/main/schedule.json", { signal: AbortSignal.timeout(15000) });
