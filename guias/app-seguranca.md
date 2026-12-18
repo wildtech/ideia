@@ -48,7 +48,7 @@ Ordem importa: **primeiro revogar, depois limpar.**
 O protótipo roda sobre o Node e sobre dezenas de pacotes que alguém mantém. Versão velha tem falha conhecida; versão nova demais pode ter sido publicada ontem, ou trocada por alguém mal-intencionado.
 
 - **Node:** use uma versão **em suporte**, de preferência uma **LTS** (a "ativa" ou a "em manutenção"). Uma versão "Current" é a que ainda vai virar LTS (as de número ímpar nunca viram). Uma versão que saiu de suporte não recebe mais correções de segurança. O calendário oficial está em https://nodejs.org/en/about/previous-releases. **Consulte-o, não confie na memória**: o `verificar --rede` faz isso por você.
-- **`engines`:** o `package.json` declara o piso do Node (`"node": ">=22.13"` no exemplo). O README registra a versão **testada** e a data.
+- **`engines`:** o `package.json` declara o piso do Node (`"node": "^22.24.0 || ^24.24.0 || >=26.15.1"` no exemplo, que deixa de fora as versões com falha conhecida). O README registra a versão **testada** e a data.
 - **Lockfile:** o `package-lock.json` é versionado, e a instalação limpa usa `npm ci`. Sem ele, duas pessoas instalam versões diferentes.
 - **Poucas dependências**, de mantenedores conhecidos. Cada pacote a mais é mais código de terceiros rodando na sua máquina. Antes de adicionar um, pergunte se um punhado de linhas resolve.
 - **Scripts de instalação** (`postinstall`) rodam código na sua máquina durante a instalação (`npm ci` ou `npm install`). O `verificar` lista os pacotes que fazem isso, para você saber o que esperar (o `esbuild` e o `fsevents` fazem, e é normal).

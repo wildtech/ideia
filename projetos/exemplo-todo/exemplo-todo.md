@@ -81,7 +81,7 @@ Esboço de traço grosso, em texto: no alto, o título e uma linha de campo com 
 - **Tarefa que volta para "A fazer" guarda a data de conclusão antiga.** Mitigação: ao voltar, a data de conclusão é apagada, e ao concluir de novo guarda-se a nova.
 - **O limpar remover o que não devia.** Mitigação: a regra "só remove o que está em Feito" é uma função pura, com teste.
 - **Trocar o banco depois.** O SQLite do protótipo não é o banco do produto. Mitigação: a tela só conhece um contrato de dados, e o banco é uma implementação dele.
-- **Versão do Node:** o módulo `node:sqlite` exige o Node 22.13 ou mais novo. Mitigação: o `package.json` declara isso, e o README avisa.
+- **Versão do Node:** o módulo `node:sqlite` exige um Node recente, e as versões com falha de segurança conhecida ficam de fora (22.24, 24.24 ou 26.15.1 em diante). Mitigação: o `package.json` declara isso, e o README avisa.
 
 ---
 

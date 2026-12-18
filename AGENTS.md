@@ -286,7 +286,7 @@ Use esta stack, a menos que a pessoa ou o `AGENTS-extra.md` decida outra. Regist
 | :--- | :--- | :--- |
 | Interface | **React + Vite + TypeScript** | Base comum de front-end, rápida de rodar e de trocar |
 | API | Node, com `tsx` no desenvolvimento | Uma API própria, pequena, que só conhece o contrato de dados |
-| Banco | **SQLite**, pelo módulo `node:sqlite` embutido no Node | Sem dependência nativa; exige Node 22.13 ou mais novo (`"engines"` no `package.json`) |
+| Banco | **SQLite**, pelo módulo `node:sqlite` embutido no Node | Sem dependência nativa; exige Node 22.24, 24.24 ou 26.15.1 ou mais novo, pelas correções de segurança (`"engines"` no `package.json`) |
 | Testes | **Vitest**, e `tsc --noEmit` para os tipos | As regras do negócio e a API são o que mais precisa de teste |
 | Jornadas | **Playwright**, usando o Chrome já instalado (`channel: "chrome"`) | Repetem o fluxo na tela. Scripts `test:e2e`, `demo` (**grava a jornada em um vídeo narrado**, com legendas, cursor e voz, em `demo/demo.mp4`; `demo:vertical` faz a versão **9:16** de 1080x1920, e `demo:todos` as duas) e `capturas` (refaz os prints dos slides; `capturas:mobile` os refaz com a tela de um celular). A narração vem do `<projeto>-video.md` (lido por `e2e/narracao.ts`), e a jornada aplica legenda, nome do passo e zoom de cada cena; a voz é um áudio seu em `narracao/<trecho>.wav`, a voz do macOS ou, sem nenhuma, só legendas. Montado com o `ffmpeg`. Sobem a própria API e a própria interface, em portas e com um banco só deles (3101, 5273 e `data/e2e.db`) |
 | Desenvolvimento | `concurrently` sobe a API (porta 3001) e a interface (porta 5173) | Scripts: `dev`, `dev:api`, `dev:web`, `build`, `typecheck` e `test` |
@@ -340,7 +340,7 @@ Todo protótipo **já nasce com um design system pequeno**, como sugestão padr�
 
 O protótipo roda sobre o Node e sobre pacotes de terceiros, e a versão de cada um é uma decisão, não um acaso.
 
-- **Node em suporte, de preferência LTS.** Nunca uma versão que saiu de suporte. Confirme no calendário oficial (https://nodejs.org/en/about/previous-releases), não de memória; o `verificar --rede` faz isso. O `engines` do `package.json` fixa o piso, e o README registra a versão **testada** e a data.
+- **Node em suporte, de preferência LTS.** Nunca uma versão que saiu de suporte. Confirme no calendário oficial (https://nodejs.org/en/about/previous-releases), não de memória; o `verificar --rede` faz isso. **Em suporte não basta: use a versão com as correções de segurança** (https://nodejs.org/en/blog/vulnerability); o `npm audit` não olha o Node, e o `verificar` recusa as versões que conhece como vulneráveis. O `engines` do `package.json` fixa o piso, e o README registra a versão **testada** e a data.
 - **Lockfile versionado** (`package-lock.json`) e instalação limpa com `npm ci`. Nada de `latest`, `*` ou dependência por endereço git.
 - **Poucas dependências, de fonte conhecida.** Antes de adicionar uma, pergunte se um trecho pequeno de código resolve. Espere alguns dias antes de adotar uma versão recém-publicada de um pacote pequeno, e olhe os pacotes que rodam scripts na instalação (o `verificar` os lista).
 - **Antes de declarar o protótipo pronto**, rode `npm run verificar:rede` (calendário do Node, `npm audit` e `npm outdated`). Vulnerabilidade alta ou crítica é falha; o resto são avisos para ler.

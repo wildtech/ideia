@@ -9,7 +9,7 @@ A stack padrão para construir um **protótipo web** (ou um software web que vai
 - **Validar antes de construir.** O protótipo mostra o fluxo, as regras e as telas antes de investir na plataforma de destino. Se a ideia não se sustentar, o custo de jogar fora é baixo.
 - **Feita para trocar.** A tela só conhece o contrato; o banco e a API são implementações dele. Trocar o banco, a API ou até o front-end é escrever outra implementação, sem reescrever as regras.
 - **Um só comando para rodar.** `npm run dev` sobe a API e a interface juntas.
-- **Sem dependência nativa.** O SQLite vem embutido no Node (`node:sqlite`, Node 22.13 ou mais novo), então não há nada para compilar nem para instalar além dos pacotes.
+- **Sem dependência nativa.** O SQLite vem embutido no Node (`node:sqlite`; Node 22.24, 24.24 ou 26.15.1 ou mais novo), então não há nada para compilar nem para instalar além dos pacotes.
 - **Poucas dependências.** Menos coisa de terceiros é menos superfície de risco e menos atualização para acompanhar.
 
 #### Como se relaciona com o app mobile
@@ -31,7 +31,7 @@ O protótipo web **valida a ideia** e é feito para ser trocado. O app nativo (v
 | :--- | :--- | :--- |
 | Interface | **React + Vite + TypeScript** | Base comum de front-end, rápida de rodar e de trocar |
 | API | **Node**, com `tsx` no desenvolvimento | Uma API própria e pequena, que só conhece o contrato de dados; sem etapa de compilação |
-| Banco | **SQLite** pelo `node:sqlite` embutido no Node | Sem dependência nativa; exige Node 22.13 ou mais novo (`engines` no `package.json`) |
+| Banco | **SQLite** pelo `node:sqlite` embutido no Node | Sem dependência nativa; exige Node 22.24, 24.24 ou 26.15.1 ou mais novo (`engines` no `package.json`) |
 | Testes | **Vitest** e `tsc --noEmit` | As regras do negócio e a API são o que mais precisa de teste; os tipos pegam o resto |
 | Jornadas | **Playwright**, com `channel: "chrome"` | Repete o fluxo na tela usando o Chrome já instalado, sem baixar outro navegador |
 | Desenvolvimento | **concurrently** | Sobe a API (porta 3001) e a interface (porta 5173) com um comando |
@@ -41,7 +41,7 @@ Versões testadas no `exemplo-todo` (**exemplo**, não obrigação; confirme e r
 
 - React e React DOM 19.3, Vite 8.3 com `@vitejs/plugin-react` 6.1, TypeScript 7.0, Vitest 5.0
 - Playwright 1.64, `tsx` 4.23, `concurrently` 10.0
-- Node 26.5.1 testado, com `engines` exigindo 22.13 ou mais novo
+- Node 26.15.1 testado, com `engines` exigindo `^22.24.0 || ^24.24.0 || >=26.15.1`
 
 ### Estrutura de pastas
 
