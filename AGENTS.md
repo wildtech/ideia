@@ -39,7 +39,7 @@ ideia/
 │   ├── spec.txt              uma spec (funcionalidade, ajuste ou defeito) de um projeto que controla tarefas só em git
 │   ├── divulgacao.txt        material de divulgação: carrossel de redes sociais, a partir do pitch e do resumo
 │   └── video.txt             vídeo em cenas: abertura, cenário, a jornada do protótipo e a chamada, com narração
-├── guias/                    [base] textos de apoio sobre como fazer bem uma coisa (ex.: pitch.md, slides.md, slides-zen-lessig.md, cards.md, transcricoes.md, issues.md, specs.md, commits.md e os que começam com `app-`: app-seguranca.md, app-design-system.md, app-video-demonstracao.md, app-web.md, app-mobile.md, app-tui.md e app-cli.md)
+├── guias/                    [base] textos de apoio sobre como fazer bem uma coisa (ex.: pitch.md, slides.md, slides-zen-lessig.md, cards.md, transcricoes.md, issues.md, specs.md, commits.md e os que começam com `app-`: app-seguranca.md, app-design-system.md, app-video-demonstracao.md, app-web.md, app-docker.md, app-mobile.md, app-tui.md e app-cli.md)
 ├── temas/                    [base e conteúdo] identidade visual; uma pasta por tema
 │   └── <tema>/               tema.json (cores, fontes, logo, rodapé, tokens, opções) e, se houver, base.docx, referencia.pdf,
 │                             slides.css, cards.css e cards/ (layouts de card só deste tema)
@@ -280,7 +280,7 @@ Quando o projeto é um software, o template recomenda um **protótipo** para val
 
 ### Stack padrão
 
-Use esta stack, a menos que a pessoa ou o `AGENTS-extra.md` decida outra. Registre a decisão (e a data) no documento do projeto, em uma seção como "Stack e estratégia de validação". O `guias/app-web.md` explica o porquê de cada escolha e o passo a passo, do pitch ao protótipo rodando.
+Use esta stack, a menos que a pessoa ou o `AGENTS-extra.md` decida outra. Registre a decisão (e a data) no documento do projeto, em uma seção como "Stack e estratégia de validação". O `guias/app-web.md` explica o porquê de cada escolha e o passo a passo, do pitch ao protótipo rodando. O protótipo **não traz Docker**; quando a pessoa quiser mostrá-lo em um servidor, siga o `guias/app-docker.md`.
 
 | Camada | Padrão | Observações |
 | :--- | :--- | :--- |

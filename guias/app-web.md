@@ -143,7 +143,7 @@ Os do `exemplo-todo`:
 
 - **Valida:** o fluxo, as regras, as telas e a ajuda da IA.
 - **Não valida:** desempenho, limites e cotas, licenças, segurança por papel e governança da plataforma de destino. Isso só aparece lá, e por isso o risco da troca deve ser tratado cedo, com um pitch próprio.
-- **Hospedar** (colocar o app na internet, com login e dados reais) não faz parte do protótipo. É uma decisão à parte, tratada num pitch próprio. A definir caso a caso.
+- **Hospedar** (colocar o app na internet, com login e dados reais) não faz parte do protótipo. É uma decisão à parte, tratada num pitch próprio. A definir caso a caso. Para **mostrá-lo em um servidor**, só com dados fictícios e uma senha na porta, veja `guias/app-docker.md`.
 
 ### Pendências conhecidas do padrão
 
@@ -156,7 +156,7 @@ Os do `exemplo-todo`:
 ### Fontes
 
 - O exemplo completo: `projetos/exemplo-todo/prototipo/` (e o `README.md` dele)
-- `guias/app-mobile.md`, `guias/app-seguranca.md`, `guias/app-design-system.md` e `guias/app-video-demonstracao.md`
+- `guias/app-docker.md`, `guias/app-mobile.md`, `guias/app-seguranca.md`, `guias/app-design-system.md` e `guias/app-video-demonstracao.md`
 - Node.js, calendário de versões: https://nodejs.org/en/about/previous-releases
 - Playwright: https://playwright.dev
 - Vitest: https://vitest.dev
